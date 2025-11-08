@@ -1,0 +1,109 @@
+parity bit helps in making the number of bit in a byte odd
+if the parity bit is even, the system assumes it is a parity error
+
+NOTE:The processor supports the following data sizes −
+
+Word: a 2-byte data item
+Doubleword: a 4-byte (32 bit) data item
+Quadword: an 8-byte (64 bit) data item
+Paragraph: a 16-byte (128 bit) area
+Kilobyte: 1024 bytes
+Megabyte: 1,048,576 bytes
+
+assembly has 3 sections:
+
+1.DATA SECTION: for declaring and initializing data or constants, no change in runtime
+syntax:section.data
+
+2.BSS section: for declaring variables.
+syntax: section.bss
+
+3.text section: for keeping the actual code.Must begin with global_start(Tells the kernel where the program execution begins)
+
+comments begin with ;
+
+three types of statements:
+1.Executable instructions: Tell's the processor what to do
+each instr. has an opcode
+2.Assembler Directive: or pseudo ops tells the processor about various aspects of assembly process-----these are non executable and generates no machine languge instruction
+3.Macros:text substitution mechanism
+
+SYNTAX FOR ASSEMBLY LANGUAGE STATEMENTS:
+[label]   mnemonic   [operands]   [;comment]
+the fields on brackets are optional
+mnemonic is the name of the instruction
+second is the operands or parameters of the command
+
+REGISTERS
+1.Data Registers: four 32bit registers for arithemetic logical and other ops
+	As complete 32-bit data registers: EAX, EBX, ECX, EDX.
+	
+	Lower halves of the 32-bit registers can be used as four 16-bit data registers: AX, BX, CX and 	DX.
+
+	Lower and higher halves of the above-mentioned four 16-bit registers can be used as eight 8-	bit data registers: AH, AL, BH, BL, CH, CL, DH, and DL.
+
+
+AX is for I/O ops and arithemetic 
+For multiplication one operand is stored in EAX or AL or AX 
+
+BX is for indexed addressing -----a base register
+
+CX is counter register ECX or CX  stores loop counts in iterative ops
+
+DX is data register, can be used instead for AX and for IO ops , mult and divide for large values
+
+POINTER REGISTER
+The pointer registers are 32-bit EIP, ESP, and EBP registers 
+
+16-bit right portions IP, SP, and BP
+
+INDEX REGISTERS
+32 bit index ESI and EDI and 16 bit portions SI and DI 
+sometimes used for addition and sub
+
+SOURCE index for (SI) string ops
+DESTINATION INDEX (DI) for stings ops
+one for source and other for destination
+
+
+CONTROL REGISTERS
+counter register = 32bit pointer register + 32bit flag register
+
+common flags:
+overflow flag:indicates the overflow of high order bit(leftmost) of data after a signed arithemetic ops
+
+Direction flag:used to determine the right left direction for string comparison
+when DF is 0 it is left to right and viceversa
+
+interrupt flag:
+for external interrupts like keyboard entry are to be ignored
+disable in 0 and enable in 1
+
+trap flag:
+Sign Flag (SF) − It shows the sign of the result of an arithmetic operation. This flag is set according to the sign of a data item following the arithmetic operation. The sign is indicated by the high-order of leftmost bit. A positive result clears the value of SF to 0 and negative result sets it to 1.
+
+Zero Flag (ZF) − It indicates the result of an arithmetic or comparison operation. A nonzero result clears the zero flag to 0, and a zero result sets it to 1.
+
+Auxiliary Carry Flag (AF) − It contains the carry from bit 3 to bit 4 following an arithmetic operation; used for specialized arithmetic. The AF is set when a 1-byte arithmetic operation causes a carry from bit 3 into bit 4.
+
+Parity Flag (PF) − It indicates the total number of 1-bits in the result obtained from an arithmetic operation. An even number of 1-bits clears the parity flag to 0 and an odd number of 1-bits sets the parity flag to 1.
+
+Carry Flag (CF) − It contains the carry of 0 or 1 from a high-order bit (leftmost) after an arithmetic operation. It also stores the contents of last bit of a shift or rotate operation.
+
+
+SEGMENT REGISTERS
+
+code segment= all instruction to be executed
+CS registers stores the starting address of the code segement
+
+DATA SEGMENT= contains data constants adn work areas
+
+STACK segment= contains dta and return address of procedure or subroutine
+
+
+
+
+
+
+
+

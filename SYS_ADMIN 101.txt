@@ -1,0 +1,189 @@
+SYS_ADMIN 101
+--------------
+Essential Tools:
+1.MONITORING TOOLS:
+------------------
+
+htop/top---for getting CPU rate and processes running
+iotop---for disk IO stats
+vmstat: Provides information about system processes, memory, and disk performance.
+nmon: A performance monitoring tool for detailed system stats.
+
+
+2.USER AND PERMISSION MANAGEMENT TOOLS:
+---------------------------------------
+useradd/adduser
+usemod ---modifies user acc
+passwd--- updates passwords for users
+chmod or chown---- adjust file permission and ownership
+
+3.PACKAGE MANAGEMENT TOOLS:
+----------------------------
+apt-- for Debian based sys(DEBIAN)
+yum/dnf---for Red Hat based sys(CENTOS or FEDORA)
+zypper--- for SUSE Linux(SUSE is for servers mainframes and supercomputers)
+snap --- manage universal Linux packages
+
+4.NETWORKING:
+--------------
+ping
+netstat/ss----display network connections and listennign ports
+ip
+nmap
+
+5.SECURITY AND FIREWALL TOOLS:
+-------------------------------
+iptables/ufw---- configure firewall 
+fail2ban--- protects sys from bruteforce attacks by banning ip
+SELinux/Apparmor-----provides mandatory access control for enhanced security
+
+6.FILE AND STORAGE TOOLS:
+--------------------------
+lsblk---- for storage devices and partitions
+df/du-------- monitor disk space usage
+mount/unmount
+rsync---- synchronizes file and directories
+
+7.SERVICES AND PROCESS TOOLS:
+------------------------------
+systemctl-------- manage sys services
+ps --------- running processes
+kill
+cron
+
+8.BACKUP AND RECOVERY:
+----------------------
+tar------- archives files into single compressed file
+rsync-------- sync data between sys or dir
+dd---------- creats exact copies of drives or partiions
+
+9. AUTOMATED AND SCRIPTING:
+----------------------------
+bash
+ansible-------- automate server configurations and deployment
+cron
+
+
+
+SOME BASIC CONFIGS:
+set hostname ----------- sudo hostname your_hostname
+setting up the time-------sudo ln -sf Kolkata /etc/localtime
+
+
+FILE SYSTEMS:
+-------------
+1.FAT(file allocation table)----
+file and folders are allocated using tables
+FAT32--- upto 16TB
+
+2.NTFS(New Technology File System)------
+advanced version of FAT, no partition and file size
+Theoretically up to 16 EiB size of a single file.
+journaling---technique records metadata and its changes in the volume or partition
+Transactions---- enable recreate rename deleted recover features
+
+3.HFS(Hierarchial File System):
+designed for mac os
+Apple HFS
+originally designed for floppy disks HDD and CDROM
+
+4.EXTENDED FILE SYSTEM
+originally for unix and Linux
+ext2
+Max file size EXT4 = 16TB
+Max volume size EXT4 = 50TB 
+
+
+LINUX FILE SYSTEM HIERARCHY defines directory structure and contents
+root bin home etc dev 
+lib------- for libraries for binary
+mount mnt------temp mount directory where sysadmins can mount filesystems
+opt---------optinal appl software packages
+sbin-------- essential binaries like fsck init route for sysadmins etc;iptables reboot ifconfig swapon fdisk
+
+srv --- for scripts and data for web servers , data for ftp , repo for git
+tmp
+/usr-------contains bin doc lib and source code for second level programs
+/usr/bin contains binary files for user programs. If you can’t find a user binary under /bin, look under /usr/bin. For example: at, awk, cc, less, scp
+/usr/sbin contains binary files for system administrators. If you can’t find a system binary under /sbin, look under /usr/sbin. For example: atd, cron, sshd, useradd, userdel
+/usr/lib contains libraries for /usr/bin and /usr/sbin
+/usr/local contains user's programs that you install from source. For example, when you install apache from source, it goes under /usr/local/apache2
+/usr/src holds the Linux kernel sources, header-files and documentation. 
+
+proc------ virtual file sys for process and kernel
+modern Linux distros use /run as a temporary file sys which stores volatile runtime data
+
+COMMANDS(UNKNOWN ONES)
+------------------------
+fdisk------ disk partition and for files
+
+NETWORKING COMMANDS
+--------------------
+route -- view and manipulate ip routing tables
+ping
+traceroute
+nslookup------for getting DNS name and ip info
+ifconfig
+tracepath-----Used to traces path to destination discovering MTU along this path
+ssh telnet
+curl
+scp----- used to securely copy files and dir btw 2 locations over a network
+w--- Provides a quick summary of every user logged into a computer
+netcat nmap netstat ip
+
+
+SYSTEM BOOTLOADING PROCESS:
+---------------------------
+MBR= Master Boot Record
+in modern os , the name is GUID partiion Table
+BIOS will search the MBR for Bootloader in our case is grub, whereas EFI searchs in the EFI sys or partition 
+
+BOOTLOADER:
+it is the first program that runs on a system
+it initializes the boot process by loading the kernel to the memory
+Load initrd/initramfs to prepare the system before mounting the root filesystem.
+some of the bootloaders:
+	GRUB - A near-universal normal on Linux systems, with BIOS/MBR and UEFI versions.
+LILO - One of the primary Linux bootloaders. ELILO could be a UEFI version.
+SYSLINUX - It may be organized to run from many alternative styles of filesystems.
+LOADLIN - Boots a kernel from DOS.
+System-boot a straightforward UEFI boot manager.
+coreboot - A superior replacement for the computer BIOS which will embody a kernel.
+Linux Kernel EFISTUB A kernel plug-in for loading the kernel directly from associate EFI/UEFI System Partition.
+EFI Linux - A UEFI boot loader meant to function as a model and reference for different UEFI boot loaders.
+
+
+display manager (GDM, LightDM, SDDM, Xorg, Wayland) 
+
+init contains the block based filesystem for drivers and utilities
+SysVinit, Upstart, system
+
+kernel modules are codes that can be added to the kernel.
+so we can add the code to the kernel tree or add to the running kernel(the best way). this is called loading module
+
+when we add code at runtime, it is not part of the original kernel, this is called loadable kernel module(LKM)
+LKM can do so many tasks, but main ones are file sys drivers device drivers and system calls
+
+
+static int __init hello_start(void) 
+static to avoid namespace pollution
+int-- integer value return
+__init tells the kernel to remove the space allocated after used
+
+
+Let see what each column mean:
+
+Target: This defines what action needs to be done on the packet (ACCEPT,DROP,etc..)  
+prot: This defines the protocol (TCP,IP) of the packet.  
+source: This tells the source address of the packet.  
+destination: This defines the destination address of the packet  
+
+iptables -F for flushing out existing rules
+sudo iptables -P FORWARD DROP
+
+
+sudo iptables -A INPUT (chain-name)-s 192.168.43.1(source ip) -j DROP(action to be taken) 
+
+implementing accept rule sudo iptables -A/-I chain_name -s source_ip -p protocol_name --dport port_number -j Action_to_take
+
+iptables follows top bottom approach, that is when passed the first rule, the packet is not considered for the rules under it, so to avoid that we use the -I instead of -A flag

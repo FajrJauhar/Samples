@@ -1,0 +1,89 @@
+1. Login and Logoff Events
+4624 — Successful login → Think: "4" looks like a person walking in (Login success).
+
+4625 — Failed login → "5" looks like a 'fail' symbol or stop sign.
+
+4648 — Explicit credential login attempt → "48" can be thought of as 'Trying with different keys' (RunAs).
+
+4634 — Account logged off → "34" looks like walking out (logoff).
+
+4647 — User initiated logoff → Slightly more deliberate than 4634 — user chooses to leave.
+
+2. Password Changes
+4723 — Password change by user → User changes their own password (user action).
+
+4724 — Password reset attempt (by admin) → Admin resets someone else’s password.
+
+3. Account Management
+4720 — Account created → New user account added.
+
+4. Object Access and Modification
+4656 — Object access requested → "6" = Asking permission.
+
+4663 — Object accessed (read/write/delete) → "63" = Access granted, action taken.
+
+4660 — Object deleted → Think: "60" means ‘gone’ or deleted.
+
+4657 — Registry value modified → The '7' can remind you of "modification" (think 'seven' = change).
+
+5. Audit and Service Events
+4719 — System audit policy changed → 19 reminds you of 'audit rules updated.'
+
+7045 — Service installed or changed → '70' looks like a gear, meaning service or system component changed.
+
+
+4720 account created 
+4722 account enabled
+4740 account locked
+4725 account disabled
+4726 account deleted
+4738 account changed
+4781 name of the account changed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Bonus: Grouping Tips
+46xx — Mostly Object Access and Logoff related events.
+
+47xx — Mostly Account and Password related events.
+
+70xx — Service and system level changes.
+
+5140 - file sharing on network
+
+INCIDENT HANDLING PROCESS:
+PIIER
+
+proper project and time management --- in incident response procedure
+
+printer logs in -- /var/log/cups/accesslogfile
+
+command to view the iptables in ubuntu and Debian based sys------  talif /var/log/kern.log
+
+for mac os --- we use /private/var/log for security related logs
+
+
+
+THREAT INTELLIGENCE PLATFORM --- SolarWinds MS
+event id 4740 user account locked out
+event id 4688 process created
+
+SOC WORKFLOW
+CIVDRR
+
+ingest data helps to keep away the false positives alerts
+
+to monitor traffic from a bad ip reputation by /etc/ossim/server/reputation.data
+
+event id for when a registry is accessed-- 4656

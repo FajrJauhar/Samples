@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Analysis Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>System Resource Usage - Graph</h1>
+
+    <canvas id="systemChart" width="400" height="200"></canvas>
+    <style>
+    body {
+        background-color: #121212;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    h1, h2 {
+        color: #00ffe5;
+    }
+
+    canvas {
+        margin: 20px auto;
+        background-color: #1e1e1e;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    pre {
+        background: #1e1e1e;
+        padding: 1rem;
+        border-radius: 8px;
+        max-width: 600px;
+        margin: 2rem auto;
+        color: #b0bec5;
+        overflow-x: auto;
+    }
+
+    button {
+        background-color: #00ffe5;
+        color: black;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        margin-top: 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #00c2a8;
+    }
+
+    a {
+        text-decoration: none;
+    }
+</style>
+
+    <script>
+        // Don't let VS Code or JS linters misinterpret this line
+        const specs = JSON.parse('{{ specs | tojson | safe }}');
+
+        const labels = Object.keys(specs);
+        const values = Object.values(specs);
+
+        const ctx = document.getElementById('systemChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Usage (%)',
+                    data: values,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Percentage (%)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <h2>Raw Output</h2>
+    <pre>{{ output }}</pre>
+
+    <a href="{{ url_for('index') }}">
+        <button>Back</button>
+    </a>
+</body>
+</html>
